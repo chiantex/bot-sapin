@@ -81,7 +81,7 @@ async def afficher_resultats(ctx_message):
     )
     await salon.send(texte)
 
-
+on_ready
 import os
 
 TOKEN = (

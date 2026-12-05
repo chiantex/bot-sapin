@@ -81,7 +81,17 @@ async def afficher_resultats(ctx_message):
     )
     await salon.send(texte)
 
-on_ready
+@client.event
+async def on_ready():
+    salon = client.get_channel(SALON_ID)
+    async for msg in salon.history(limit=200):
+        if msg.author.bot or not est_photo(msg) or msg.created_at > CLOTURE:
+            continue
+        deja = {str(r.emoji) for r in msg.reactions if r.me}
+        if EMOJI_ROYAL not in deja:
+            await msg.add_reaction(EMOJI_ROYAL)
+        if EMOJI_GALERE not in deja:
+            await msg.add_reaction(EMOJI_GALERE)
 import os
 
 TOKEN = (
